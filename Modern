@@ -22,6 +22,7 @@ local ANIM_IDS = {
 		"rbxassetid://91265501614230",
 		"rbxassetid://107817714498111",
 		"rbxassetid://75136785617617",
+		"rbxassetid://88328893915688",   -- <-- YENİ EKLENDİ
 	},
 	Emote = {
 		"rbxassetid://114083419135192",
@@ -93,10 +94,7 @@ _G.HomelanderShared.clientVisualCFrame = CFrame.new()
 getgenv().OldPos = nil
 getgenv().FPDH = workspace.FallenPartsDestroyHeight
 
-print("Parça 1 Yüklendi - Değişkenler ve ayarlar (Floating eklendi)")
-
-
--- ========== PARÇA 2: FLING MOTORU ==========
+print("Parça 1 Yüklendi - Değişkenler ve ayarlar (Yeni FlyIdle eklendi)")-- ========== PARÇA 2: FLING MOTORU ==========
 function _G.HomelanderShared.SkidFling(TargetPlayer)
     local Character = player.Character
     local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
@@ -1621,7 +1619,8 @@ local function createGUI()
 		updateButtonStates()
 	end)
 
-	local flyIdleVersions = { "V1","V2","V3","V4","V5","V6","V7","V8","V9" }
+	-- YENİ FLYIDLE VERSİYONU EKLENDİ (V10)
+	local flyIdleVersions = { "V1","V2","V3","V4","V5","V6","V7","V8","V9","V10" }
 	local flyIdleVersionIndex = 1
 	flyIdleState.btn.MouseButton1Click:Connect(function()
 		flyIdleVersionIndex = flyIdleVersionIndex % #flyIdleVersions + 1
@@ -1684,7 +1683,7 @@ local function createGUI()
 	return screenGui, btnContainer, settingsMenu, laserSettingsMenu
 end
 
-print("Parça 5 Yüklendi - GUI (Random mesaj menüsü + Lazer renk seçenekleri + Floating buton eklendi)")-- ========== PARÇA 6: KARAKTER YÜKLEME VE ANA DÖNGÜ ==========
+print("Parça 5 Yüklendi - GUI (Random mesaj menüsü + Lazer renk seçenekleri + Floating + Yeni FlyIdle V10 eklendi)")-- ========== PARÇA 6: KARAKTER YÜKLEME VE ANA DÖNGÜ ==========
 local shared = _G.HomelanderShared
 if not shared then warn("Önceki parçaları çalıştırın!") return end
 
@@ -1861,7 +1860,7 @@ player.CharacterRemoving:Connect(function()
 end)
 
 print("Parça 6 Yüklendi - Karakter yükleme ve ana döngü (Floating desteği eklendi, landing kontrolü düzeltildi)")
-print("=== HOMELANDER SİSTEMİ TAMAMEN YÜKLENDİ (Lazer renk seçenekleri + Floating eklendi) ===")
+print("=== HOMELANDER SİSTEMİ TAMAMEN YÜKLENDİ (Lazer renk seçenekleri + Floating + Yeni FlyIdle V10 eklendi) ===")
 
 -- NDS özel
 local pid = game.PlaceId
